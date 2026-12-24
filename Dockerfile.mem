@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY mem_requirements.txt .
+RUN pip install --no-cache-dir -r mem_requirements.txt
+
+COPY mem_service.py .
+
+EXPOSE 8081
+
+CMD ["python", "mem_service.py"]
